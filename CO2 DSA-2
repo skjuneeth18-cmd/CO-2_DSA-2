@@ -1,0 +1,79 @@
+public class DocuTrackAnalytics {
+
+    static class FenwickTree {
+
+        int bit[];
+        int n;
+
+        FenwickTree(int n){
+            this.n=n;
+            bit=new int[n+1];
+        }
+
+        void update(int index,int value){
+
+            while(index<=n){
+
+                bit[index]+=value;
+                index+=index&(-index);
+            }
+        }
+
+        int query(int index){
+
+            int sum=0;
+
+            while(index>0){
+
+                sum+=bit[index];
+                index-=index&(-index);
+            }
+
+            return sum;
+        }
+    }
+
+    public static void main(String[] args){
+
+        String docId[]={"D101","D102","D103","D104","D105"};
+
+        int date[]={1,2,3,4,5};
+
+        int access[]={12,8,15,10,5};
+
+        System.out.println(
+                "Documents Created Between Date 2 and 4\n");
+
+        for(int i=0;i<5;i++){
+
+            if(date[i]>=2 && date[i]<=4){
+
+                System.out.println(
+                        "Document ID: "+docId[i]);
+
+                System.out.println(
+                        "Access Count: "+access[i]);
+
+                System.out.println();
+            }
+        }
+
+        FenwickTree ft=new FenwickTree(5);
+
+        for(int i=0;i<5;i++)
+            ft.update(i+1,access[i]);
+
+        System.out.println(
+                "Total Accesses Till Day 4 = "
+                        +ft.query(4));
+
+        System.out.println(
+                "\nUpdating D103 by +5\n");
+
+        ft.update(3,5);
+
+        System.out.println(
+                "New Total Accesses Till Day 4 = "
+                        +ft.query(4));
+    }
+}
